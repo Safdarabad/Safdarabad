@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="dark-theme">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Entertainment City Age Calculator Pro - Live Life Analytics</title>
+    <meta name="description" content="Calculate your exact age in years, months, days, hours, and seconds with Entertainment City Pro Tool. Explore live life counters, zodiac metrics, and download printable certificates.">
+    <meta name="keywords" content="age calculator, exact age, entertainment city, zodiac calculator, live age tracker, birthday countdown, life analytics tool">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:title" content="Entertainment City Age Calculator Pro & Life Analytics">
+    <meta property="og:description" content="Track your biological age down to the second and unlock deep insights about your life journey. Try it now!">
+    <meta property="og:type" content="website">
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght=400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Premium Core Engine Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #311042 100%);
+            --panel-bg: rgba(255, 255, 255, 0.04);
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+            --text-label: #cbd5e1;
+            --primary-accent: #a855f7;
+            --btn-gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            --shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+        }
+
+        .light-theme {
+            --bg-gradient: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 50%, #cbd5e1 100%);
+            --panel-bg: rgba(255, 255, 255, 0.75);
+            --card-bg: rgba(0, 0, 0, 0.02);
+            --border-color: rgba(0, 0, 0, 0.06);
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --text-label: #334155;
+            --primary-accent: #6d28d9;
+            --btn-gradient: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+            --shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            transition: background 0.3s ease, color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            color: var(--text-main);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        #particles-js {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .top-controls, .calculator-container, .seo-section, .adsense-container {
+            z-index: 2;
+            position: relative;
+        }
+
+        /* Clean Commercial Ad Slots */
+        .adsense-container {
+            width: 100%;
+            max-width: 600px;
+            margin: 15px 0;
+            padding: 14px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px dashed rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            text-align: center;
+            font-size: 11px;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+        }
+        .light-theme .adsense-container {
+            background: rgba(0, 0, 0, 0.03);
+            border: 1px dashed rgba(0, 0, 0, 0.12);
+        }
+
+        .top-controls {
+            width: 100%;
+            max-width: 600px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .control-btn {
+            background: var(--panel-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 10px 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: var(--shadow);
+        }
+        .control-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .calculator-container {
+            background: var(--panel-bg);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            padding: 40px 30px;
+            border-radius: 28px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+            margin-bottom: 25px;
+            animation: fadeIn 0.6s ease;
+        }
+
+        h2 {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .pro-badge {
+            background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 8px;
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 35px;
+        }
+
+        .input-group {
+            text-align: left;
+            margin-bottom: 25px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--text-label);
+            font-weight: 500;
+            font-size: 15px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid var(--border-color);
+            border-radius: 14px;
+            font-size: 16px;
+            color: var(--text-main);
+            outline: none;
+        }
+        .input-group input:focus {
+            border-color: var(--primary-accent);
+            box-shadow: 0 0 10px rgba(168, 85, 247, 0.2);
+        }
+
+        .dark-theme input::-webkit-calendar-picker-indicator { filter: invert(1); }
+
+        #calculate-btn {
+            width: 100%;
+            background: var(--btn-gradient);
+            color: white;
+            border: none;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 14px;
+            cursor: pointer;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 25px rgba(124, 58, 237, 0.2);
+        }
+        #calculate-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(124, 58, 237, 0.4);
+        }
+
+        .export-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .export-btn {
+            padding: 14px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 14px;
+            color: white;
+        }
+        .export-btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
+        .btn-pdf { background: linear-gradient(135deg, #dc2626, #b91c1c); }
+        .btn-img { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+
+        .share-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 25px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+        }
+
+        .share-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            text-decoration: none;
+            border: none;
+        }
+        .share-icon:hover { transform: scale(1.1) translateY(-2px); }
+        .wa-color { background: #25d366; }
+        .fb-color { background: #1877f2; }
+        .tw-color { background: #1da1f2; }
+        .copy-color { background: #64748b; position: relative; }
+        .native-color { background: #a855f7; display: none; }
+
+        .copy-color::after {
+            content: "Link Copied!";
+            position: absolute;
+            bottom: 55px;
+            background: #0f172a;
+            color: #fff;
+            font-size: 12px;
+            padding: 4px 8px;
+            border-radius: 6px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+        .copy-color.copied::after { opacity: 1; }
+
+        .result-box {
+            display: none;
+            animation: slideUp 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        #capture-area {
+            padding: 15px;
+            border-radius: 20px;
+            background: transparent;
+        }
+
+        .main-result {
+            font-size: 24px;
+            color: var(--text-main);
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: var(--card-bg);
+            padding: 18px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+        }
+        .main-result span { color: var(--primary-accent); }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .info-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 14px;
+            border-radius: 14px;
+            font-size: 13px;
+        }
+        .info-card span {
+            display: block;
+            font-weight: 700;
+            color: #fbbf24;
+            font-size: 15px;
+            margin-top: 4px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            text-align: left;
+            margin: 25px 0 15px 0;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 8px;
+        }
+
+        .analytics-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: left;
+            margin-bottom: 25px;
+        }
+
+        .progress-group { margin-bottom: 18px; }
+        .progress-label { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px; }
+        .progress-label span.value { font-weight: 600; color: #38bdf8; }
+        .progress-bar-container { width: 100%; height: 10px; background: rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden; }
+        .light-theme .progress-bar-container { background: rgba(0,0,0,0.08); }
+        .progress-bar-fill { height: 100%; width: 0%; border-radius: 10px; transition: width 1s ease; }
+        .edu-fill { background: #10b981; }
+        .mile-fill { background: #3b82f6; }
+
+        .sleep-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            border-radius: 14px;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .history-card {
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.1) 0%, rgba(245, 158, 11, 0.05) 100%);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            padding: 18px;
+            border-radius: 16px;
+            font-size: 14px;
+            line-height: 1.6;
+            text-align: left;
+            margin-bottom: 25px;
+        }
+        .history-card strong {
+            color: #fbbf24;
+            display: block;
+            margin-bottom: 6px;
+            font-size: 15px;
+        }
+
+        .extra-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            text-align: left;
+        }
+
+        .grid-item {
+            font-size: 13px;
+            color: var(--text-muted);
+            background: var(--card-bg);
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+        .stat-item span { font-weight: 600; color: #38bdf8; display: block; font-size: 15px; margin-top: 4px; }
+        .live-stat span { color: #10b981; }
+        .pulse-stat span { color: #ef4444; }
+
+        @media print {
+            body { background: white !important; color: black !important; padding: 0; }
+            .top-controls, #calculate-btn, .export-row, .share-row, .seo-section, .adsense-container, .input-group, h2, .subtitle { display: none !important; }
+            .calculator-container { border: none !important; box-shadow: none !important; background: transparent !important; width: 100% !important; padding: 0 !important; }
+            #capture-area { border: 8px double #7c3aed !important; padding: 40px !important; background: #ffffff !important; color: #000000 !important; }
+            .main-result, .info-card, .analytics-box, .sleep-card, .stat-item, .history-card { background: #f8fafc !important; border: 1px solid #cbd5e1 !important; color: #0f172a !important; }
+            .main-result span, .info-card span, .stat-item span, .progress-label span.value, .history-card strong { color: #7c3aed !important; }
+        }
+
+        .seo-section {
+            width: 100%;
+            max-width: 600px;
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 30px;
+            text-align: left;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+        }
+        .seo-section h3 { font-size: 18px; margin-bottom: 12px; font-weight: 700; }
+        .seo-section p { font-size: 14px; color: var(--text-muted); line-height: 1.6; margin-bottom: 20px; }
+        
+        .faq-item { border-bottom: 1px solid var(--border-color); padding: 15px 0; }
+        .faq-item:last-child { border-bottom: none; }
+        .faq-question { font-weight: 600; font-size: 15px; margin-bottom: 6px; color: var(--text-main); }
+        .faq-answer { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media(max-width: 480px) {
+            .info-grid, .extra-stats, .export-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="particles-js"></div>
+
+    <!-- AdSense Top Leaderboard Block -->
+    <div class="adsense-container" id="ad-top">
+        SPONSORED ADVERTISEMENT SPACE (HEADER BANNER)
+    </div>
+
+    <div class="top-controls">
+        <button class="control-btn" id="theme-toggle">
+            <i class="fa-solid fa-moon"></i> <span id="theme-text">Dark Mode</span>
+        </button>
+        <button class="control-btn" id="lang-toggle">
+            <i class="fa-solid fa-globe"></i> <span>English / اردو</span>
+        </button>
+    </div>
+
+    <div class="calculator-container">
+        <h2 id="main-title">Entertainment City Age Calculator <span class="pro-badge">Pro</span></h2>
+        <p class="subtitle" id="main-subtitle">Enter your date of birth to unlock advanced timeline insights</p>
+        
+        <div class="input-group">
+            <label for="dob" id="label-dob">Select Date of Birth:</label>
+            <input type="date" id="dob" required>
+        </div>
+
+        <button id="calculate-btn">Calculate Age</button>
+
+        <div class="result-box" id="result-box">
+            
+            <div id="capture-area">
+                <div class="main-result">
+                    <span id="years">0</span> <span class="lbl-y">Years</span>, 
+                    <span id="months">0</span> <span class="lbl-m">Months</span>, 
+                    <span id="days">0</span> <span class="lbl-d">Days</span>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-card"><span class="lbl-bd">Born on Day</span><span id="birth-day-name">-</span></div>
+                    <div class="info-card"><span class="lbl-zs">Zodiac Sign</span><span id="zodiac-sign">-</span></div>
+                    <div class="info-card"><span class="lbl-bs">Birthstone</span><span id="birthstone">-</span></div>
+                    <div class="info-card"><span class="lbl-ch">Chinese Animal</span><span id="chinese-year">-</span></div>
+                </div>
+
+                <div class="history-card" id="history-box">
+                    <strong id="history-title">✨ Historical Highlights of Your Birth Year:</strong>
+                    <span id="history-content">-</span>
+                </div>
+
+                <div class="section-title lbl-la">📊 Life Analytics & Milestones</div>
+                <div class="analytics-box">
+                    <div class="progress-group">
+                        <div class="progress-label">
+                            <span class="lbl-edu">Education Age Phase (5-22 Years)</span>
+                            <span class="value" id="edu-percent">0%</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill edu-fill" id="edu-bar"></div>
+                        </div>
+                    </div>
+                    <div class="progress-group" style="margin-top: 20px;">
+                        <div class="progress-label">
+                            <span id="milestone-label">Road to next big Birthday</span>
+                            <span class="value" id="mile-percent">0%</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill mile-fill" id="mile-bar"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sleep-card" id="sleep-text-container">
+                    💤 Time Spent Sleeping: <strong id="sleep-years">0</strong> Years, <strong id="sleep-days">0</strong> Days.
+                </div>
+
+                <div class="section-title lbl-tb">⏱️ Complete Time Breakdown</div>
+                <div class="extra-stats">
+                    <div class="stat-item"><span class="lbl-tm">Total Months</span><span id="total-months">0</span></div>
+                    <div class="stat-item"><span class="lbl-tw">Total Weeks</span><span id="total-weeks">0</span></div>
+                    <div class="stat-item"><span class="lbl-td">Total Days</span><span id="total-days">0</span></div>
+                    <div class="stat-item"><span class="lbl-th">Total Hours</span><span id="total-hours">0</span></div>
+                    <div class="stat-item live-stat"><span class="lbl-tmin">Total Minutes (Live)</span><span id="total-minutes">0</span></div>
+                    <div class="stat-item live-stat"><span class="lbl-ts">Total Seconds (Live)</span><span id="total-seconds">0</span></div>
+                    <div class="stat-item pulse-stat"><span class="lbl-thb">Estimated Heartbeats (Live)</span><span id="total-heartbeats">0</span></div>
+                    <div class="stat-item live-stat"><span class="lbl-tbr">Estimated Breaths (Live)</span><span id="total-breaths">0</span></div>
+                </div>
+            </div>
+
+            <!-- AdSense Content Middleware Block -->
+            <div class="adsense-container" id="ad-mid">
+                SPONSORED ADVERTISEMENT SPACE (IN-ARTICLE INLINE BLOCK)
+            </div>
+
+            <div class="section-title lbl-ex">📥 Export & Download</div>
+            <div class="export-row">
+                <button class="export-btn btn-pdf" id="download-pdf"><i class="fa-solid fa-file-pdf"></i> Print Certificate</button>
+                <button class="export-btn btn-img" id="download-img"><i class="fa-solid fa-image"></i> Save Image</button>
+            </div>
+
+            <div class="share-row">
+                <button class="share-icon wa-color" id="share-wa" title="Share to WhatsApp"><i class="fa-brands fa-whatsapp"></i></button>
+                <a href="#" class="share-icon fb-color" id="share-fb" target="_blank" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" class="share-icon tw-color" id="share-tw" target="_blank" title="Twitter / X"><i class="fa-brands fa-twitter"></i></a>
+                <button class="share-icon copy-color" id="share-copy" title="Copy Link"><i class="fa-solid fa-link"></i></button>
+                <button class="share-icon native-color" id="share-native" title="Share"><i class="fa-solid fa-share-nodes"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AdSense Bottom Block -->
+    <div class="adsense-container" id="ad-bottom">
+        SPONSORED ADVERTISEMENT SPACE (FOOTER RESPONSIVE)
+    </div>
+
+    <div class="seo-section">
+        <h3 id="seo-h3">About Entertainment City Age Calculator Pro</h3>
+        <p id="seo-p">Our premium tool goes beyond standard calculations to give you deep analytical insights into your life milestones, total sleeping metrics, and biological timeline counters. Perfect for personal checking or generating comprehensive reports.</p>
+        
+        <h3 id="faq-h3">Frequently Asked Questions (FAQ)</h3>
+        <div id="faq-container">
+            <div class="faq-item">
+                <div class="faq-question" id="q1">How accurate is the live calculation?</div>
+                <div class="faq-answer" id="a1">It is completely accurate, running dynamic calculations instantly synchronized to real-time clock tickers down to milliseconds.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" id="q2">How is sleep calculated?</div>
+                <div class="faq-answer" id="a2">It uses standard metadata analytics assuming a healthy life average of 8 hours of sleep per day (one-third of your total life).</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const languageData = {
+            en: {
+                title: "Entertainment City Age Calculator", subtitle: "Enter your date of birth to unlock advanced timeline insights",
+                labelDob: "Select Date of Birth:", calcBtn: "Calculate Age",
+                y: "Years", m: "Months", d: "Days", bd: "Born on Day", zs: "Zodiac Sign", bs: "Birthstone", ch: "Chinese Animal",
+                la: "📊 Life Analytics & Milestones", edu: "Education Age Phase (5-22 Years)", road: "Road to next big Birthday",
+                sleep: "💤 Time Spent Sleeping: {y} Years, {d} Days ({h} Hours based on an 8hr/day average).",
+                tb: "⏱️ Complete Time Breakdown", tm: "Total Months", tw: "Total Weeks", td: "Total Days", th: "Total Hours", tmin: "Total Minutes (Live)", ts: "Total Seconds (Live)",
+                thb: "Estimated Heartbeats (Live)", tbr: "Estimated Breaths (Live)",
+                ex: "📥 Export & Download", pdf: "Print Certificate", img: "Save Image",
+                seoh3: "About Entertainment City Age Calculator Pro", seop: "Our premium tool goes beyond standard calculations to give you deep analytical insights into your life milestones, total sleeping metrics, and biological timeline counters. Perfect for personal checking or generating comprehensive reports.",
+                faqh3: "Frequently Asked Questions (FAQ)",
+                q1: "How accurate is the live calculation?", a1: "It is completely accurate, running dynamic calculations instantly synchronized to real-time clock tickers down to milliseconds.",
+                q2: "How is sleep calculated?", a2: "It uses standard metadata analytics assuming a healthy life average of 8 hours of sleep per day (one-third of your total life).",
+                histTitle: "✨ Historical Highlights of Your Birth Year:"
+            },
+            ur: {
+                title: "انٹرٹینمنٹ سٹی ایج کیلکولیٹر", subtitle: "اپنی تاریخِ پیدائش درج کریں اور زندگی کی ٹائم لائن کے اہم حقائق جانیں",
+                labelDob: "تاریخِ پیدائش منتخب کریں:", calcBtn: "عمر کا حساب لگائیں",
+                y: "سال", m: "مہینے", d: "دن", bd: "پیدائش کا دن", zs: "برج (ستارہ)", bs: "قیمتی پتھر", ch: "چائنیز سال",
+                la: "📊 لائف اینالیٹکس اور سنگِ میل", edu: "پڑھائی کی عمر کا دورانیہ (5 سے 22 سال)", road: "اگلی بڑی سالگرہ کا سفر",
+                sleep: "💤 سونے میں گزارا وقت: {y} سال، {d} دن (روزانہ 8 گھنٹے کی اوسط کے مطابق کل {h} گھنٹے)۔",
+                tb: "⏱️ وقت کا مکمل ریکارڈ", tm: "کل مہینے", tw: "کل ہفتے", td: "کل دن", th: "کل گھنٹے", tmin: "کل منٹ (لائیو)", ts: "کل سیکنڈ (لائیو)",
+                thb: "دل کی دھڑکنیں (لائیو اوسط)", tbr: "لی گئی سانسیں (لائیو اوسط)",
+                ex: "📥 ڈاؤن لوڈ اور سیو کریں", pdf: "سرٹیفکیٹ پرنٹ کریں", img: "تصویر ڈاؤن لوڈ کریں",
+                seoh3: "انٹرٹینمنٹ سٹی ایج کیلکولیٹر پرو کے بارے میں", seop: "ہمارا یہ پریمیم ٹول نہ صرف آپ کی درست عمر بتاتا ہے بلکہ آپ کی زندگی کے اہم مراحل، تعلیمی دورانیے، اور نیند کے تفصیلی تجزیات کو خوبصورت گرافکس میں پیش کرتا ہے۔",
+                faqh3: "عام طور پر پوچھے گئے سوالات (FAQ)",
+                q1: "لائیو کاؤنٹر کتنا درست ہے؟", a1: "یہ بالکل درست ہے اور ریئل ٹائم سیکنڈز کی بنیاد پر ہر سیکنڈ بعد اپڈیٹ ہوتا ہے۔",
+                q2: "نیند کا حساب کس طرح لگایا جاتا ہے؟", a2: "یہ انسانی زندگی کی اوسط صحت مند نیند یعنی روزانہ 8 گھنٹے (زندگی کا ایک تہائی حصہ) کی بنیاد پر نکالا جاتا ہے۔",
+                histTitle: "✨ آپ کی پیدائش کے سال کے تاریخی حقائق:"
+            }
+        };
+
+        const historyFacts = {
+            en: {
+                before1980: "Humanity was actively breaking barriers in space exploration, expanding television networks globally, and creating the early foundations of computing architectures.",
+                1980: "The iconic arcade video game 'Pac-Man' was released. The world successfully eradicated Smallpox officially.",
+                1981: "NASA launched the first Space Shuttle mission (Columbia). The personal computer era boomed as IBM introduced its first PC.",
+                1982: "Time Magazine named the 'Computer' as the Machine of the Year. The first commercial Compact Discs (CDs) were produced.",
+                1983: "The official birth of the Internet took place as ARPANET switched completely to TCP/IP protocols. Cellular networks began rolling out.",
+                1984: "Apple introduced the revolutionary Macintosh computer to the world. The classic pop culture blockbusters dominated media headlines.",
+                1985: "The first dot-com domain name was officially registered. The landmark Live Aid concerts raised global humanitarian awareness.",
+                1986: "The Mir space station was launched into orbit. Important cultural shifts and massive upgrades in digital musical equipment took place.",
+                1987: "The world population officially crossed the massive landmark of 5 Billion people. Digital display systems advanced significantly.",
+                1988: "The World Wide Web architecture was proposed, setting foundations for global networks. The first transatlantic fiber optic cable was laid.",
+                1989: "The historic fall of the Berlin Wall occurred, uniting families and changing global geopolitics forever.",
+                1990: "The Hubble Space Telescope was launched into orbit. Tim Berners-Lee officially wrote the blueprint for the World Wide Web.",
+                1991: "The World Wide Web became publicly accessible to users outside experimental institutions. Major changes swept international borders.",
+                1992: "The very first SMS text message was successfully transmitted. The digital processing computing ecosystems advanced rapidly.",
+                1993: "The mosaic web browser popularized browsing the web. Intel launched the powerful Pentium processors.",
+                1994: "Global e-commerce giants and early web directories were founded, changing global business models permanently.",
+                1995: "DVDs were announced as the next-generation media standard. The modern operating systems brought computing to massive consumer heights.",
+                1996: "Scientists successfully cloned Dolly the sheep, opening biological technological breakthroughs. Hotmail launched as early webmail.",
+                1997: "NASA's Pathfinder rover landed successfully on Mars. Open-source programming environments gained global commercial momentum.",
+                1998: "Google was officially founded, changing the information retrieval mechanism of mankind forever.",
+                1999: "The world prepared dynamically for the Y2K millennial technical transition. The Euro currency was officially introduced.",
+                2000: "The turn of the new Millennium took place. The International Space Station received its very first resident crew.",
+                2001: "Wikipedia was officially launched, bringing collaborative knowledge databases to every human with an internet connection.",
+                2002: "The Euro banknotes and coins officially entered circulation across Europe. Web 2.0 consumer dynamics began taking root.",
+                2003: "The Human Genome Project was successfully completed, fully sequencing human DNA. High-speed Wi-Fi ecosystems expanded.",
+                2004: "The foundational web social networking platforms were launched, shifting human communications into hyper-connected spaces.",
+                2005: "Online video sharing sites emerged, allowing direct user video broadcasting across the globe instantly.",
+                2006: "Microblogging and mobile multi-core architectures redefined daily computational workflows and digital communication patterns.",
+                2007: "The modern smartphone revolution began with the introduction of touch-screen multi-sensor mobile operating systems.",
+                2008: "The global decentralization frameworks and modern smartphone app marketplaces were launched, birthing the app economy.",
+                2009: "Kepler space telescope launched to seek habitable planets. Social media architectures achieved billions of active accounts.",
+                2010: "Tablet computing platforms entered massive consumer adoption scales. High-speed 4G data networks began expanding worldwide.",
+                after2010: "Modern Artificial Intelligence architectures, neural networks, advanced aerospace reusable rocketry, and automated cloud computing structures scaled exponentially."
+            },
+            ur: {
+                before1980: "انسان خلائی تسخیر اور کمپیوٹر ٹیکنالوجی کی بنیادی تبدیلیاں لا رہا تھا، اور دنیا بھر میں ٹیلی ویژن کا نیٹ ورک پھیل رہا تھا۔",
+                1980: "مشهور زمانہ ویڈیو گیم 'Pac-Man' ریلیز ہوئی۔ دنیا سے چیچک (Smallpox) کی بیماری کا باقاعدہ خاتمہ کیا گیا۔",
+                1981: "ناسا نے پہلا خلائی شٹل مشن لانچ کیا۔ آئی بی ایم (IBM) نے اپنا پہلا پرسنل کمپیوٹر مارکیٹ میں متعارف کروایا۔",
+                1982: "ٹائم میگزین نے کمپیوٹر کو 'مشین آف دی ایئر' قرار دیا۔ دنیا کی پہلی تجارتی سی ڈی (CD) تیار کی گئی۔",
+                1983: "انٹرنیٹ کی باقاعدہ پیدائش ہوئی جب نیٹ ورکس نے TCP/IP پروٹوکول کو اپنایا۔ سیلولر فونز کا آغاز ہوا۔",
+                1984: "ایپل کمپنی نے دنیا کا پہلا انقلابی میکنٹوش (Macintosh) کمپیوٹر متعارف کروا کر کمپیوٹنگ کی دنیا بدل دی۔",
+                1985: "دنیا کا پہلا ڈاٹ کام ڈومین نیم (.com) رجسٹرڈ ہوا۔ مشہورِ زمانہ لائیو ایڈ (Live Aid) کنسرٹس منعقد ہوئے۔",
+                1986: "خلائی اسٹیشن 'میر' (Mir) خلا میں بھیجا گیا۔ ڈیجیٹل میوزک اور کمپیوٹر گرافکس میں بڑی تبدیلیاں آئیں۔",
+                1987: "دنیا کی کل آبادی نے پہلی بار 5 ارب کا ہندسہ عبور کیا۔ ڈیجیٹل ڈسپلے سسٹمز میں نمایاں بہتری آئی۔",
+                1988: "پہلی بار ورلڈ وائڈ ویب (WWW) کا تصور پیش کیا گیا۔ پہلی بار سمندر کے نیچے فائبر آپٹک کیبل بچھائی گئی۔",
+                1989: "جرمنی میں تاریخی دیوارِ برلن کو گرا دیا گیا، جس نے دنیا کی سیاست اور جغرافیے کو ہمیشہ کے لیے بدل دیا۔",
+                1990: "ہبل خلائی دوربین کو خلا میں روانہ کیا گیا۔ ٹم برنرز لی نے ورلڈ وائڈ ویب (WWW) کا پہلا کوڈ اور فارمیٹ لکھا۔",
+                1991: "انٹرنیٹ (موجودہ ورلڈ وائڈ ویب) کو عام عوام کے استعمال کے لیے کھول دیا گیا۔ دنیا بھر کی سرحدوں میں بڑی تبدیلیاں آئیں۔",
+                1992: "دنیا کا سب سے پہلا ایس ایم ایس (SMS) ٹیکسٹ میسج کامیابی سے بھیجا گیا۔ پرسنل کمپیوٹرز تیز تر ہو گئے۔",
+                1993: "پہلے مشہور ویب براؤزر نے انٹرنیٹ کو عام لوگوں میں مقبول بنایا۔ انٹیل نے پینٹیم (Pentium) پروسیسرز لانچ کیے۔",
+                1994: "دنیا کی بڑی ای کامرس کمپنیوں اور ویب ڈائریکٹریز کی بنیاد رکھی گئی، جس نے خریداری کا انداز بدل دیا۔",
+                1995: "ڈی وی ڈی (DVD) کو نئے میڈیا اسٹینڈرڈ کے طور پر متعارف کرایا گیا۔ جدید آپریٹنگ سسٹمز نے دنیا بھر میں دھوم مچائی۔",
+                1996: "سائنسدانوں نے پہلی بار کامیابی سے 'ڈولی' نامی بھیڑ کی کلوننگ کی، جس سے بائیوٹیکنالوجی میں انقلاب آیا۔",
+                1997: "ناسا کا پاتھ فائنڈر روور مریخ پر کامیابی سے اترا۔ اوپن سورس پروگرامنگ نے دنیا بھر میں زور پکڑا۔",
+                1998: "گوگل (Google) کمپنی کی باقاعدہ بنیاد رکھی گئی، جس نے انسانوں کے معلومات تلاش کرنے کا طریقہ بدل دیا۔",
+                1999: "دنیا بھر میں Y2K کمپیوٹر مسئلے سے نمٹنے کی تیاریاں کی گئیں۔ یورو (Euro) کرنسی کو پہلی بار متعارف کرایا گیا۔",
+                2000: "نئی صدی (Millennium) کا آغاز ہوا۔ انٹرنیشنل اسپیس اسٹیشن پر پہلے انسانی عملے نے رہائش اختیار کی۔",
+                2001: "ویکیپیڈیا (Wikipedia) کا آغاز ہوا، جس نے دنیا بھر کے لوگوں کے لیے مفت معلومات کا ایک بڑا ذخیرہ کھول دیا۔",
+                2002: "یورو کرنسی کے نوٹ اور سکے یوروپ کے متعدد ممالک میں باقاعدہ طور پر گردش میں آ گئے۔ ویب 2.0 کا آغاز ہوا۔",
+                2003: "انسانی ڈی این اے کی مکمل میپنگ کا تاریخی پروجیکٹ (Human Genome Project) کامیابی سے مکمل ہوا، تیز رفتار وائی فائی پھیلا۔",
+                2004: "دنیا کے سب سے بڑے سوشل میڈیا پلیٹ فارمز کی بنیاد رکھی گئی، جس نے انسانی رابطوں کو ڈیجیٹل دنیا میں منتقل کر دیا۔",
+                2005: "آن لائن ویڈیو شیئرنگ ویب سائٹس کا آغاز ہوا، جس سے عام لوگوں کو اپنی ویڈیوز پوری دنیا میں نشر کرنے کا موقع ملا۔",
+                2006: "مائیکرو بلاگنگ اور موبائل فونز میں ملٹی کور پروسیسرز نے روزمرہ کے کاموں اور ڈیجیٹل پیغام رسانی کو تیز بنا دیا۔",
+                2007: "جدید اسمارٹ فون انقلاب کا آغاز ہوا جب ٹچ اسکرین اور جدید موبائل آپریٹنگ سسٹمز متعارف کرائے گئے۔",
+                2008: "اسمارٹ فون ایپس کی مارکیٹ نے جنم لیا جس سے ایپ اکانومی شروع ہوئی۔ بلاک چین کا ابتدائی تصور سامنے آیا۔",
+                2009: "کیپلر خلائی دوربین خلا میں بھیجی گئی تاکہ زمین جیسے سیارے تلاش کیے جا سکیں۔ سوشل میڈیا صارفین کروڑوں میں پہنچ گئے۔",
+                2010: "ٹیبلٹ کمپیوٹرز بڑے پیمانے پر مارکیٹ میں مقبول ہوئے۔ دنیا بھر میں تیز رفتار 4G نیٹ ورکس پھیلنا شروع ہوئے۔",
+                after2010: "آرٹیفیشل انٹیلیجنس (AI)، کلاؤڈ کمپیوٹنگ، اور دوبارہ استعمال ہونے والے خلائی راکٹس کے جدید دور کا تیزی سے آغاز ہوا۔"
+            }
+        };
+
+        let currentLang = 'en';
+        let shareTextGlobal = "";
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const calculateBtn = document.getElementById('calculate-btn');
+            const themeToggle = document.getElementById('theme-toggle');
+            const langToggle = document.getElementById('lang-toggle');
+            const nativeShareBtn = document.getElementById('share-native');
+            const shareWaBtn = document.getElementById('share-wa');
+            let liveInterval;
+
+            particlesJS("particles-js", {
+                "particles": {
+                    "number": { "value": 40, "density": { "enable": true, "value_area": 800 } },
+                    "color": { "value": "#a855f7" },
+                    "shape": { "type": "circle" },
+                    "opacity": { "value": 0.15, "random": true },
+                    "size": { "value": 4, "random": true },
+                    "line_linked": { "enable": true, "distance": 150, "color": "#7c3aed", "opacity": 0.08, "width": 1 },
+                    "move": { "enable": true, "speed": 1.5, "direction": "none", "random": true, "straight": false, "out_mode": "out" }
+                },
+                "interactivity": {
+                    "events": { "onhover": { "enable": true, "mode": "bubble" } },
+                    "modes": { "bubble": { "distance": 200, "size": 6, "duration": 2, "opacity": 0.3, "speed": 3 } }
+                }
+            });
+
+            if (navigator.share) { nativeShareBtn.style.display = 'flex'; }
+
+            themeToggle.addEventListener('click', () => {
+                const html = document.documentElement;
+                if(html.classList.contains('dark-theme')) {
+                    html.classList.remove('dark-theme');
+                    html.classList.add('light-theme');
+                    themeToggle.innerHTML = '<i class="fa-solid fa-sun"></i> Light Mode';
+                } else {
+                    html.classList.remove('light-theme');
+                    html.classList.add('dark-theme');
+                    themeToggle.innerHTML = '<i class="fa-solid fa-moon"></i> Dark Mode';
+                }
+            });
+
+            langToggle.addEventListener('click', () => {
+                currentLang = currentLang === 'en' ? 'ur' : 'en';
+                document.documentElement.dir = currentLang === 'ur' ? 'rtl' : 'ltr';
+                applyLanguageStrings();
+                const dobInput = document.getElementById('dob').value;
+                if(dobInput) { updateHistoricalHighlights(new Date(dobInput).getFullYear()); }
+            });
+
+            function applyLanguageStrings() {
+                const data = languageData[currentLang];
+                document.getElementById('main-title').firstChild.textContent = data.title + " ";
+                document.getElementById('main-subtitle').innerText = data.subtitle;
+                document.getElementById('label-dob').innerText = data.labelDob;
+                document.getElementById('calculate-btn').innerText = data.calcBtn;
+                
+                document.querySelectorAll('.lbl-y').forEach(e => e.innerText = data.y);
+                document.querySelectorAll('.lbl-m').forEach(e => e.innerText = data.m);
+                document.querySelectorAll('.lbl-d').forEach(e => e.innerText = data.d);
+                
+                document.querySelector('.lbl-bd').innerText = data.bd;
+                document.querySelector('.lbl-zs').innerText = data.zs;
+                document.querySelector('.lbl-bs').innerText = data.bs;
+                document.querySelector('.lbl-ch').innerText = data.ch;
+                document.querySelector('.lbl-la').innerText = data.la;
+                document.querySelector('.lbl-edu').innerText = data.edu;
+                document.querySelector('.lbl-tb').innerText = data.tb;
+                
+                document.querySelector('.lbl-tm').innerText = data.tm;
+                document.querySelector('.lbl-tw').innerText = data.tw;
+                document.querySelector('.lbl-td').innerText = data.td;
+                document.querySelector('.lbl-th').innerText = data.th;
+                document.querySelector('.lbl-tmin').innerText = data.tmin;
+                document.querySelector('.lbl-ts').innerText = data.ts;
+                document.querySelector('.lbl-thb').innerText = data.thb;
+                document.querySelector('.lbl-tbr').innerText = data.tbr;
+                
+                document.querySelector('.lbl-ex').innerText = data.ex;
+                document.getElementById('download-pdf').innerHTML = `<i class="fa-solid fa-file-pdf"></i> ${data.pdf}`;
+                document.getElementById('download-img').innerHTML = `<i class="fa-solid fa-image"></i> ${data.img}`;
+                
+                document.getElementById('seo-h3').innerText = data.seoh3;
+                document.getElementById('seo-p').innerText = data.seop;
+                document.getElementById('faq-h3').innerText = data.faqh3;
+                document.getElementById('q1').innerText = data.q1;
+                document.getElementById('a1').innerText = data.a1;
+                document.getElementById('q2').innerText = data.q2;
+                document.getElementById('a2').innerText = data.a2;
+                document.getElementById('history-title').innerText = data.histTitle;
+            }
+
+            function updateHistoricalHighlights(year) {
+                const langDataset = historyFacts[currentLang];
+                let text = "";
+                if (year < 1980) { text = langDataset.before1980; }
+                else if (year > 2010) { text = langDataset.after2010; }
+                else { text = langDataset[year] || langDataset.before1980; }
+                document.getElementById('history-content').innerText = text;
+            }
+
+            calculateBtn.addEventListener('click', function() {
+                const dobInput = document.getElementById('dob').value;
+                if (!dobInput) { alert('Please select your date of birth!'); return; }
+                const dob = new Date(dobInput);
+                if (dob > new Date()) { alert('Date cannot be in the future!'); return; }
+
+                if(liveInterval) clearInterval(liveInterval);
+
+                confetti({ particleCount: 150, spread: 80, origin: { y: 0.6 } });
+
+                const daysOfWeekEN = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+                const daysOfWeekUR = ["اتوار", "پیر", "منگل", "بدھ", "جمعرات", "جمعہ", "ہفتہ"];
+                document.getElementById('birth-day-name').innerText = currentLang === 'ur' ? daysOfWeekUR[dob.getDay()] : daysOfWeekEN[dob.getDay()];
+
+                const m = dob.getMonth() + 1; const d = dob.getDate();
+                let zodiac = "", stone = "";
+                if ((m == 3 && d >= 21) || (m == 4 && d <= 19)) { zodiac = "Aries"; stone = "Diamond"; }
+                else if ((m == 4 && d >= 20) || (m == 5 && d <= 20)) { zodiac = "Taurus"; stone = "Emerald"; }
+                else if ((m == 5 && d >= 21) || (m == 6 && d <= 20)) { zodiac = "Gemini"; stone = "Pearl"; }
+                else if ((m == 6 && d >= 21) || (m == 7 && d <= 22)) { zodiac = "Cancer"; stone = "Ruby"; }
+                else if ((m == 7 && d >= 23) || (m == 8 && d <= 22)) { zodiac = "Leo"; stone = "Peridot"; }
+                else if ((m == 8 && d >= 23) || (m == 9 && d <= 22)) { zodiac = "Virgo"; stone = "Sapphire"; }
+                else if ((m == 9 && d >= 23) || (m == 10 && d <= 22)) { zodiac = "Libra"; stone = "Opal"; }
+                else if ((m == 10 && d >= 23) || (m == 11 && d <= 21)) { zodiac = "Scorpio"; stone = "Topaz"; }
+                else if ((m == 11 && d >= 22) || (m == 12 && d <= 21)) { zodiac = "Sagittarius"; stone = "Turquoise"; }
+                else if ((m == 12 && d >= 22) || (m == 12 && d <= 19)) { zodiac = "Capricorn"; stone = "Garnet"; }
+                else if ((m == 1 && d >= 20) || (m == 2 && d <= 18)) { zodiac = "Aquarius"; stone = "Amethyst"; }
+                else { zodiac = "Pisces"; stone = "Aquamarine"; }
+                document.getElementById('zodiac-sign').innerText = zodiac;
+                document.getElementById('birthstone').innerText = stone;
+
+                const animals = ["Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake", "Horse", "Goat", "Monkey", "Rooster", "Dog", "Pig"];
+                const cIndex = (dob.getFullYear() - 4) % 12;
+                document.getElementById('chinese-year').innerText = animals[cIndex >= 0 ? cIndex : cIndex + 12];
+
+                updateHistoricalHighlights(dob.getFullYear());
+
+                function runTicker() {
+                    const now = new Date();
+                    let years = now.getFullYear() - dob.getFullYear();
+                    let months = now.getMonth() - dob.getMonth();
+                    let days = now.getDate() - dob.getDate();
+
+                    if (days < 0) { months--; days += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); }
+                    if (months < 0) { years--; months += 12; }
+
+                    const diff = Math.abs(now - dob);
+                    const tSec = Math.floor(diff / 1000);
+                    const tMin = Math.floor(diff / (1000 * 60));
+                    const tHrs = Math.floor(diff / (1000 * 60 * 60));
+                    const tDays = Math.floor(diff / (1000 * 60 * 60 * 24));
+                    const tWeeks = Math.floor(tDays / 7);
+                    const tMonths = (years * 12) + months;
+
+                    document.getElementById('years').innerText = years;
+                    document.getElementById('months').innerText = months;
+                    document.getElementById('days').innerText = days;
+                    document.getElementById('total-months').innerText = tMonths.toLocaleString();
+                    document.getElementById('total-weeks').innerText = tWeeks.toLocaleString();
+                    document.getElementById('total-days').innerText = tDays.toLocaleString();
+                    document.getElementById('total-hours').innerText = tHrs.toLocaleString();
+                    document.getElementById('total-minutes').innerText = tMin.toLocaleString();
+                    document.getElementById('total-seconds').innerText = tSec.toLocaleString();
+
+                    const tHeartbeats = Math.floor(tMin * 72);
+                    const tBreaths = Math.floor(tMin * 16);
+                    document.getElementById('total-heartbeats').innerText = tHeartbeats.toLocaleString();
+                    document.getElementById('total-breaths').innerText = tBreaths.toLocaleString();
+
+                    const sHrs = Math.floor(tHrs / 3);
+                    const sDaysTotal = Math.floor(sHrs / 24);
+                    const sYears = Math.floor(sDaysTotal / 365);
+                    const sDaysRem = sDaysTotal % 365;
+                    
+                    let template = languageData[currentLang].sleep;
+                    document.getElementById('sleep-text-container').innerText = template
+                        .replace('{y}', sYears).replace('{d}', sDaysRem).replace('{h}', sHrs.toLocaleString());
+
+                    const ageFloat = years + (months / 12) + (days / 365);
+                    let eduP = ageFloat < 5 ? 0 : (ageFloat >= 22 ? 100 : Math.floor(((ageFloat - 5) / 17) * 100));
+                    document.getElementById('edu-percent').innerText = eduP + "%";
+                    document.getElementById('edu-bar').style.width = eduP + "%";
+
+                    let decStart = Math.floor(years / 10) * 10;
+                    let decEnd = decStart + 10;
+                    let mileP = Math.floor(((ageFloat - decStart) / 10) * 100);
+                    document.getElementById('milestone-label').innerText = currentLang === 'ur' ? `${decEnd} ویں سالگرہ کا سفر` : `Road to ${decEnd}th Birthday`;
+                    document.getElementById('mile-percent').innerText = mileP + "%";
+                    document.getElementById('mile-bar').style.width = mileP + "%";
+
+                    // Custom Requested Urdu WhatsApp String Synced Successfully
+                    shareTextGlobal = `کیا آپ کو اپنی عمر کا سیکنڈز اور منٹس میں پتہ ہے؟ ابھی اپنی تاریخِ پیدائش ڈالیں اور اپنا سرٹیفکیٹ ڈاؤن لوڈ کریں!`;
+                    
+                    document.getElementById('share-fb').href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`;
+                    document.getElementById('share-tw').href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareTextGlobal)}&url=${encodeURIComponent(window.location.href)}`;
+                }
+
+                runTicker();
+                liveInterval = setInterval(runTicker, 1000);
+                document.getElementById('result-box').style.display = 'block';
+            });
+
+            shareWaBtn.addEventListener('click', function() {
+                const element = document.getElementById('capture-area');
+                html2canvas(element, {
+                    scale: 2,
+                    backgroundColor: document.documentElement.classList.contains('light-theme') ? '#ffffff' : '#1e1b4b'
+                }).then(canvas => {
+                    canvas.toBlob(async (blob) => {
+                        const shareUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareTextGlobal + "\n\n👉 " + window.location.href)}`;
+                        try {
+                            const item = new ClipboardItem({ "image/png": blob });
+                            await navigator.clipboard.write([item]);
+                            alert(currentLang === 'ur' ? "آپ کا لائف سرٹیفکیٹ امیج کاپی ہو چکا ہے! واٹس ایپ پر جا کر پیسٹ (Paste) کر دیں۔" : "Result image captured to your clipboard! You can paste it directly into WhatsApp.");
+                        } catch(e) {
+                            console.log("Clipboard ecosystem bypass triggered.");
+                        }
+                        window.open(shareUrl, '_blank');
+                    });
+                });
+            });
+
+            document.getElementById('share-copy').addEventListener('click', function() {
+                navigator.clipboard.writeText(window.location.href).then(() => {
+                    this.classList.add('copied');
+                    setTimeout(() => { this.classList.remove('copied'); }, 2000);
+                });
+            });
+
+            nativeShareBtn.addEventListener('click', async () => {
+                try {
+                    await navigator.share({
+                        title: 'Entertainment City Age Calculator Pro',
+                        text: shareTextGlobal,
+                        url: window.location.href
+                    });
+                } catch (err) { console.log('Drop bypass handled.'); }
+            });
+
+            document.getElementById('download-pdf').addEventListener('click', () => {
+                window.print();
+            });
+
+            document.getElementById('download-img').addEventListener('click', () => {
+                const element = document.getElementById('capture-area');
+                html2canvas(element, {
+                    scale: 2,
+                    backgroundColor: document.documentElement.classList.contains('light-theme') ? '#ffffff' : '#1e1b4b'
+                }).then(canvas => {
+                    const link = document.createElement('a');
+                    link.download = 'Entertainment_City_Certificate.png';
+                    link.href = canvas.toDataURL();
+                    link.click();
+                });
+            });
+        });
+    </script>
+</body>
+</html>
